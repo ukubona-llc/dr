@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Life · Eigenmode V · Ukubona LLC</title>
+<meta property="og:title" content="Life · Eigenmode V · Ukubona LLC"/>
+<meta property="og:description" content="The journaling anthem. Still not lovin' the police. Still enjoying tea. Still Snoop Dogg & DRE. Still your Dr. A non-lossy rendering of the Life eigenmode within the TMVES compression chain."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://abikesa.github.io/logos/assets/ukubona-light.png"/>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-dark.ico"/>
+<link rel="icon" href="https://abikesa.github.io/favicon/assets/favicon-light.ico" media="(prefers-color-scheme:light)"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-dark.png" as="image"/>
+<link rel="preload" href="https://abikesa.github.io/logos/assets/ukubona-light.png" as="image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Ukubona LLC design system
+═══════════════════════════════════════════════════════ */
+:root {
+  --bg0:#0a0a0a; --bg1:#111111; --bg2:#1a1a1a; --bg3:#222222; --bg4:#2c2c2c;
+  --border-faint:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);
+  --border-md:rgba(255,255,255,0.15);
+  --border-strong:rgba(255,255,255,0.26);
+  --text0:#f4f1ec; --text1:#b8b3a8; --text2:#706b62; --text3:#3d3933;
+
+  /* Session accent — warm green for Life eigenmode */
+  --primary:#4caf82;
+  --primary-d:rgba(76,175,130,0.10);
+  --primary-b:rgba(76,175,130,0.28);
+  --primary-bright:#6ecfa4;
+
+  /* Voice palette */
+  --ukb:#c0516a;   --ukb-d:rgba(192,81,106,0.10);   --ukb-b:rgba(192,81,106,0.28);
+  --xai:#c8921a;   --xai-d:rgba(200,146,26,0.10);   --xai-b:rgba(200,146,26,0.28);
+  --google:#1d9e75;--google-d:rgba(29,158,117,0.10);--google-b:rgba(29,158,117,0.28);
+  --openai:#d85a30;--openai-d:rgba(216,90,48,0.10); --openai-b:rgba(216,90,48,0.28);
+  --claude:#7f77dd;--claude-d:rgba(127,119,221,0.12);--claude-b:rgba(127,119,221,0.30);
+  --claude-bright:#a39cf4;
+
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono','Fira Mono',monospace;
+  --max:980px; --r:8px; --rl:14px; --rxl:20px;
+  --shadow-card:0 1px 3px rgba(0,0,0,0.5),0 4px 16px rgba(0,0,0,0.3);
+}
+[data-theme="light"] {
+  --bg0:#f2f0ea; --bg1:#ffffff; --bg2:#edeae2; --bg3:#e4e0d6; --bg4:#d9d4c8;
+  --border-faint:rgba(0,0,0,0.04);
+  --border:rgba(0,0,0,0.07);
+  --border-md:rgba(0,0,0,0.13);
+  --border-strong:rgba(0,0,0,0.24);
+  --text0:#18160f; --text1:#47433a; --text2:#857f74; --text3:#bdb8ae;
+  --primary:#2a7a55; --primary-d:rgba(42,122,85,0.08); --primary-b:rgba(42,122,85,0.22); --primary-bright:#2a7a55;
+  --ukb:#923148;    --ukb-d:rgba(146,49,72,0.08);    --ukb-b:rgba(146,49,72,0.22);
+  --xai:#7a520a;    --xai-d:rgba(122,82,10,0.08);    --xai-b:rgba(122,82,10,0.22);
+  --google:#127a58; --google-d:rgba(18,122,88,0.08); --google-b:rgba(18,122,88,0.22);
+  --openai:#993c1d; --openai-d:rgba(153,60,29,0.08); --openai-b:rgba(153,60,29,0.22);
+  --claude:#534ab7; --claude-d:rgba(83,74,183,0.08); --claude-b:rgba(83,74,183,0.22); --claude-bright:#534ab7;
+  --shadow-card:0 1px 3px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:var(--sans);
+  background:var(--bg0);
+  color:var(--text0);
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  transition:background .35s,color .35s;
+}
+a{color:var(--primary-bright);text-decoration:none;}
+a:hover{text-decoration:underline;opacity:.85;}
+::selection{background:var(--primary-d);color:var(--text0);}
+
+/* ═══════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════ */
+.site-nav{
+  position:sticky;top:0;z-index:300;
+  background:var(--bg0);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  transition:background .35s;
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 2rem;
+  height:56px;display:flex;align-items:center;gap:1rem;
+}
+.logo-wrap{
+  width:32px;height:32px;flex-shrink:0;position:relative;
+}
+.logo-wrap img{
+  width:100%;height:100%;object-fit:contain;
+  position:absolute;top:0;left:0;
+  transition:opacity .4s;
+  animation:spin 120s linear infinite;
+}
+.logo-dark{opacity:1;}
+.logo-light{opacity:0;}
+[data-theme="light"] .logo-dark{opacity:0;}
+[data-theme="light"] .logo-light{opacity:1;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){.logo-wrap img{animation:none;}}
+.nav-brand{
+  font-family:var(--serif);font-size:1rem;color:var(--text0);
+  flex:1;letter-spacing:-.01em;
+}
+.nav-sub{
+  font-family:var(--mono);font-size:.58rem;color:var(--text2);
+  letter-spacing:.08em;margin-left:.5rem;
+}
+.nav-links{
+  display:flex;gap:1.25rem;align-items:center;
+  font-family:var(--mono);font-size:.6rem;color:var(--text2);
+  letter-spacing:.06em;
+}
+.nav-links a{color:var(--text2);transition:color .2s;}
+.nav-links a:hover{color:var(--text0);text-decoration:none;}
+.theme-btn{
+  background:var(--bg2);border:1px solid var(--border-md);
+  border-radius:20px;padding:.28rem .85rem;
+  font-family:var(--mono);font-size:.6rem;color:var(--text1);
+  cursor:pointer;letter-spacing:.06em;
+  transition:background .2s,color .2s,border-color .2s;
+  flex-shrink:0;
+}
+.theme-btn:hover{background:var(--bg3);color:var(--text0);}
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════════ */
+.outer{max-width:var(--max);margin:0 auto;padding:0 2rem;}
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ */
+.hero{
+  padding:4.5rem 0 3.5rem;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;top:0;left:-2rem;right:-2rem;bottom:0;
+  background:
+    radial-gradient(ellipse 55% 40% at 15% 30%,rgba(76,175,130,0.07) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 60% at 85% 60%,rgba(76,175,130,0.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--text2);margin-bottom:1rem;
+}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(2.6rem,7vw,4.8rem);
+  line-height:1.02;letter-spacing:-.03em;
+  color:var(--text0);margin-bottom:1rem;
+}
+.hero-title em{font-style:italic;color:var(--primary-bright);}
+.hero-lede{
+  font-size:1.05rem;color:var(--text1);max-width:70ch;
+  line-height:1.75;margin-bottom:2rem;
+}
+.hero-lede strong{color:var(--text0);}
+.hero-meta{
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:.6rem 1.2rem;
+  font-family:var(--mono);font-size:.6rem;color:var(--text2);
+  letter-spacing:.07em;
+}
+.meta-chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:20px;padding:.22rem .7rem;
+  transition:border-color .2s;
+}
+.meta-chip:hover{border-color:var(--border-md);}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.dot-ukb   {background:var(--ukb);}
+.dot-xai   {background:var(--xai);}
+.dot-google{background:var(--google);}
+.dot-openai{background:var(--openai);}
+.dot-claude{background:var(--claude);}
+.dot-primary{background:var(--primary);}
+
+/* ═══════════════════════════════════════════════════════
+   TABS
+═══════════════════════════════════════════════════════ */
+.tabs-section{padding:2.5rem 0 0;}
+.tabs-wrap{border-bottom:1px solid var(--border);}
+.tabs{display:flex;gap:0;overflow-x:auto;}
+.tab-btn{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--text2);background:none;border:none;
+  border-bottom:2px solid transparent;padding:.9rem 0;margin-right:2rem;
+  cursor:pointer;transition:color .2s,border-color .2s;white-space:nowrap;flex-shrink:0;
+}
+.tab-btn:hover{color:var(--text1);}
+.tab-btn.active{color:var(--text0);border-bottom-color:var(--primary);}
+.tab-panel{display:none;padding-top:0;}
+.tab-panel.active{display:block;}
+
+/* ═══════════════════════════════════════════════════════
+   SECTION
+═══════════════════════════════════════════════════════ */
+.section{padding:3rem 0;border-top:1px solid var(--border);}
+.section:first-child{border-top:none;}
+.section-hed{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text2);margin-bottom:1.1rem;
+  padding-bottom:.5rem;border-bottom:1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANTHEM BLOCK — the journaling ritual
+═══════════════════════════════════════════════════════ */
+.anthem{
+  background:var(--bg2);border:1px solid var(--border);
+  border-left:3px solid var(--primary-b);
+  border-radius:0 var(--rl) var(--rl) 0;
+  padding:1.5rem 1.8rem;margin:1.5rem 0;
+}
+.anthem-label{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--primary-bright);margin-bottom:.9rem;
+}
+.anthem-lines{
+  font-family:var(--serif);font-style:italic;
+  font-size:1.1rem;color:var(--text0);line-height:2.1;
+}
+.anthem-lines span{
+  display:block;
+}
+.anthem-lines span.faded{color:var(--text2);font-size:.9rem;}
+
+/* ═══════════════════════════════════════════════════════
+   TMVES PIPELINE
+═══════════════════════════════════════════════════════ */
+.pipeline{display:flex;flex-direction:column;gap:.65rem;margin:1.5rem 0;}
+.pipe-row{display:flex;align-items:stretch;gap:.75rem;}
+.pipe-label{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;
+  text-transform:uppercase;width:88px;flex-shrink:0;
+  color:var(--text2);text-align:right;padding-top:.7rem;line-height:1.5;
+}
+.pipe-arrow{
+  font-family:var(--mono);font-size:.75rem;color:var(--border-md);
+  flex-shrink:0;padding-top:.65rem;
+}
+.pipe-card{
+  flex:1;background:var(--bg1);border:1px solid var(--border);
+  border-left:3px solid var(--c, var(--border-md));
+  border-radius:0 var(--r) var(--r) 0;
+  padding:.65rem 1rem;font-size:.83rem;color:var(--text1);line-height:1.65;
+}
+.pipe-card strong{color:var(--text0);font-weight:500;}
+.pipe-card em{font-style:italic;}
+.pipe-card .pipe-bantu{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text3);margin-top:.35rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   IFRAME EMBEDS
+═══════════════════════════════════════════════════════ */
+.embed-label{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text2);margin-bottom:.65rem;
+  margin-top:2rem;
+}
+.iframe-container{
+  position:relative;width:100%;padding-bottom:56.25%;
+  border-radius:var(--rl);overflow:hidden;
+  box-shadow:var(--shadow-card);margin-bottom:1.5rem;
+  border:1px solid var(--border);
+}
+.iframe-container iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;border:none;
+}
+.iframe-container.tall{padding-bottom:75%;}
+
+/* ═══════════════════════════════════════════════════════
+   LINK CARD GRID — for external URLs
+═══════════════════════════════════════════════════════ */
+.link-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:.8rem;margin:1.25rem 0;
+}
+.link-card{
+  background:var(--bg1);border:1px solid var(--border);
+  border-radius:var(--r);padding:1rem 1.2rem;
+  transition:border-color .2s,background .2s;
+  text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:.3rem;
+}
+.link-card:hover{border-color:var(--border-md);background:var(--bg2);text-decoration:none;}
+.link-card-label{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text2);
+}
+.link-card-title{font-size:.88rem;color:var(--text0);font-weight:500;line-height:1.4;}
+.link-card-url{font-family:var(--mono);font-size:.58rem;color:var(--text2);margin-top:.2rem;word-break:break-all;}
+
+/* ═══════════════════════════════════════════════════════
+   SYNTHESIS CARD
+═══════════════════════════════════════════════════════ */
+.synthesis{
+  background:var(--primary-d);border:1px solid var(--primary-b);
+  border-radius:var(--rxl);padding:2rem 2.25rem;
+  margin:2.5rem 0 3.5rem;position:relative;overflow:hidden;
+}
+.synthesis::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 60% 50% at 15% 40%,rgba(76,175,130,0.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.synthesis-hed{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--primary-bright);margin-bottom:1rem;
+}
+.synthesis-quote{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.15rem,2.8vw,1.5rem);
+  color:var(--text0);line-height:1.38;margin-bottom:1.25rem;
+}
+.synthesis-body{font-size:.9rem;color:var(--text1);line-height:1.82;}
+.synthesis-body p{margin-bottom:.75rem;}
+.synthesis-body p:last-child{margin-bottom:0;}
+.synthesis-body strong{color:var(--text0);font-weight:500;}
+.synthesis-stamp{
+  font-family:var(--mono);font-size:.65rem;
+  color:var(--primary-bright);margin-top:1.25rem;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ROUNDTABLE THREAD
+═══════════════════════════════════════════════════════ */
+.thread{display:flex;flex-direction:column;gap:2rem;}
+.thread-item{display:flex;gap:1rem;align-items:flex-start;}
+.thread-rail{
+  flex-shrink:0;display:flex;flex-direction:column;
+  align-items:center;padding-top:1.1rem;
+}
+.thread-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  font-family:var(--mono);font-size:.58rem;font-weight:500;
+  border:1px solid var(--border-md);flex-shrink:0;letter-spacing:.02em;
+}
+.badge-ukb   {color:var(--ukb);background:var(--ukb-d);border-color:var(--ukb-b);}
+.badge-xai   {color:var(--xai);background:var(--xai-d);border-color:var(--xai-b);}
+.badge-google{color:var(--google);background:var(--google-d);border-color:var(--google-b);}
+.badge-openai{color:var(--openai);background:var(--openai-d);border-color:var(--openai-b);}
+.badge-claude{color:var(--claude);background:var(--claude-d);border-color:var(--claude-b);}
+.thread-line{width:1px;flex:1;background:var(--border);margin-top:.5rem;min-height:24px;}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSE CARDS
+═══════════════════════════════════════════════════════ */
+.resp-card{
+  flex:1;min-width:0;background:var(--bg1);
+  border:1px solid var(--border);border-radius:var(--rl);
+  overflow:hidden;box-shadow:var(--shadow-card);
+  transition:border-color .2s;
+}
+.resp-card:hover{border-color:var(--border-md);}
+.resp-card.ukb-card   {border-left:3px solid var(--ukb);}
+.resp-card.xai-card   {border-left:3px solid var(--xai);}
+.resp-card.google-card{border-left:3px solid var(--google);}
+.resp-card.openai-card{border-left:3px solid var(--openai);}
+.resp-card.claude-card{border-left:3px solid var(--claude);}
+
+.resp-header{
+  padding:1.1rem 1.6rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.resp-icon{font-size:1.2rem;line-height:1;flex-shrink:0;margin-top:.1rem;}
+.resp-meta{flex:1;}
+.resp-lab{
+  font-family:var(--mono);font-size:.72rem;font-weight:500;
+  color:var(--text0);letter-spacing:.04em;margin-bottom:.2rem;
+}
+.resp-sub{font-family:var(--mono);font-size:.58rem;color:var(--text2);letter-spacing:.05em;}
+.resp-chip{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.1em;
+  text-transform:uppercase;padding:.2rem .6rem;
+  border-radius:20px;flex-shrink:0;white-space:nowrap;margin-left:auto;
+}
+.chip-ukb   {background:var(--ukb-d);border:1px solid var(--ukb-b);color:var(--ukb);}
+.chip-xai   {background:var(--xai-d);border:1px solid var(--xai-b);color:var(--xai);}
+.chip-google{background:var(--google-d);border:1px solid var(--google-b);color:var(--google);}
+.chip-openai{background:var(--openai-d);border:1px solid var(--openai-b);color:var(--openai);}
+.chip-claude{background:var(--claude-d);border:1px solid var(--claude-b);color:var(--claude-bright);}
+
+.resp-body{padding:1.6rem;font-size:.875rem;color:var(--text1);line-height:1.82;}
+.resp-body h3{
+  font-family:var(--serif);font-size:1.05rem;font-style:italic;
+  color:var(--text0);margin:1.5rem 0 .55rem;line-height:1.3;
+}
+.resp-body h3:first-child{margin-top:0;}
+.resp-body h4{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text2);margin:1.1rem 0 .4rem;
+}
+.resp-body p{margin-bottom:.85rem;}
+.resp-body p:last-child{margin-bottom:0;}
+.resp-body strong{color:var(--text0);font-weight:500;}
+.resp-body em{font-style:italic;}
+.resp-body ul{padding-left:1.4rem;margin-bottom:.85rem;}
+.resp-body li{margin-bottom:.4rem;}
+.resp-body blockquote{
+  border-left:2px solid var(--border-md);padding-left:1rem;
+  margin:1rem 0;font-style:italic;color:var(--text2);font-size:.88rem;line-height:1.7;
+}
+.resp-body code{
+  font-family:var(--mono);font-size:.78rem;
+  background:var(--bg3);padding:.1rem .38rem;border-radius:4px;color:var(--text0);
+}
+.resp-body pre{
+  font-family:var(--mono);font-size:.75rem;
+  background:var(--bg2);border:1px solid var(--border);
+  border-left:3px solid var(--border-md);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:.95rem 1.35rem;color:var(--text0);
+  margin:1rem 0;overflow-x:auto;line-height:2;
+  white-space:pre-wrap;
+}
+.resp-body pre.claude{border-left-color:var(--claude-b);}
+.resp-body pre.xai{border-left-color:var(--xai-b);}
+.resp-body pre.google{border-left-color:var(--google-b);}
+.resp-body pre.openai{border-left-color:var(--openai-b);}
+.resp-body pre.primary{border-left-color:var(--primary-b);}
+.resp-body hr{border:none;border-top:1px solid var(--border);margin:1.25rem 0;}
+.resp-stamp{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.06em;margin-top:1rem;padding-top:.75rem;
+  border-top:1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════════
+   JUMP NAV
+═══════════════════════════════════════════════════════ */
+.jump-nav{
+  position:fixed;bottom:2rem;right:2rem;z-index:100;
+  display:flex;flex-direction:column;gap:.35rem;align-items:flex-end;
+}
+.jump-btn{
+  background:var(--bg2);border:1px solid var(--border-md);
+  border-radius:20px;padding:.28rem .8rem;
+  font-family:var(--mono);font-size:.56rem;color:var(--text2);
+  cursor:pointer;letter-spacing:.06em;
+  transition:background .2s,color .2s;
+  text-decoration:none;display:block;
+}
+.jump-btn:hover{background:var(--bg3);color:var(--text0);text-decoration:none;}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 0 3rem;margin-top:2rem;
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:0 2rem;
+  display:flex;justify-content:space-between;
+  align-items:flex-end;gap:2rem;flex-wrap:wrap;
+}
+.footer-mark{
+  font-family:var(--mono);font-size:.6rem;
+  color:var(--text2);line-height:2;letter-spacing:.04em;
+}
+.footer-mark span{color:var(--text1);}
+.footer-refs{font-family:var(--mono);font-size:.58rem;color:var(--text2);line-height:2.1;}
+.footer-refs a{color:var(--text2);}
+.footer-refs a:hover{color:var(--text1);}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media(max-width:680px){
+  .outer{padding:0 1.1rem;}
+  .hero-title{font-size:2.2rem;}
+  .nav-links{display:none;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+  .jump-nav{display:none;}
+  .thread-item{gap:.55rem;}
+  .thread-badge{width:28px;height:28px;font-size:.52rem;}
+  .pipe-label{width:60px;font-size:.52rem;}
+  .link-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="jump-nav" aria-label="Section shortcuts">
+  <a href="#anthem"    class="jump-btn">anthem · daily</a>
+  <a href="#pipeline"  class="jump-btn">tmves · pipeline</a>
+  <a href="#embeds"    class="jump-btn">media · embeds</a>
+  <a href="#roundtable" class="jump-btn">roundtable</a>
+</nav>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <div class="logo-wrap" aria-hidden="true">
+      <img class="logo-dark"  src="https://abikesa.github.io/logos/assets/ukubona-dark.png"  alt=""/>
+      <img class="logo-light" src="https://abikesa.github.io/logos/assets/ukubona-light.png" alt=""/>
+    </div>
+    <div class="nav-brand">Ukubona <span class="nav-sub">· Life Eigenmode · 25 Jun 2026</span></div>
+    <div class="nav-links">
+      <a href="https://ukubona-clinical-03.onrender.com/" target="_blank">clinical twin</a>
+      <a href="https://ukubona-llc.github.io/axiom/" target="_blank">axiom</a>
+      <a href="https://ukubona-llc.github.io/omega/" target="_blank">omega</a>
+    </div>
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle color theme">light</button>
+  </div>
+</nav>
+
+<div class="outer">
+
+<header class="hero" id="top">
+  <p class="eyebrow">Ukubona LLC · Eigenmode V · Life · 25 June 2026</p>
+  <h1 class="hero-title">Still your<br><em>Dr.</em></h1>
+  <p class="hero-lede">
+    The fifth eigenmode is not a clinical measurement. It is what <strong>persists</strong> — the stable attractors of a person's identity that survive illness, polypharmacy, cognitive decline, and the relentless bureaucracy of medicine. It becomes the journaling anthem each morning. Non-lossy. Verbatim. Append-only.
+  </p>
+  <div class="hero-meta" role="list">
+    <span class="meta-chip" role="listitem"><span class="dot dot-primary"></span>Life Eigenmode</span>
+    <span class="meta-chip" role="listitem"><span class="dot dot-ukb"></span>Ukubona</span>
+    <span class="meta-chip" role="listitem"><span class="dot dot-xai"></span>xAI</span>
+    <span class="meta-chip" role="listitem"><span class="dot dot-google"></span>Google</span>
+    <span class="meta-chip" role="listitem"><span class="dot dot-openai"></span>OpenAI</span>
+    <span class="meta-chip" role="listitem"><span class="dot dot-claude"></span>Anthropic</span>
+  </div>
+</header>
+
+</div>
+
+<div class="outer">
+<div class="tabs-section">
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview"    role="tab" type="button">Anthem & Pipeline</button>
+      <button class="tab-btn"        data-tab="embeds"      role="tab" type="button">Media & Embeds</button>
+      <button class="tab-btn"        data-tab="roundtable"  role="tab" type="button">Roundtable</button>
+    </div>
+  </div>
+
+<!-- ═══ TAB 1: ANTHEM & PIPELINE ═══ -->
+<div class="tab-panel active" id="tab-overview">
+
+<div class="section" style="border-top:none;padding-top:2.5rem;" id="anthem">
+  <p class="section-hed">Eigenmode V · The Journaling Anthem · Daily Ritual</p>
+
+  <div class="anthem">
+    <div class="anthem-label">Morning check-in · stable attractors · what persists</div>
+    <div class="anthem-lines">
+      <span>Still not lovin' the police.</span>
+      <span>Still enjoying tea.</span>
+      <span>Still Snoop Dogg &amp; DRE.</span>
+      <span>Still your Dr.</span>
+      <span class="faded">— and that becomes the journaling anthem each morning</span>
+    </div>
+  </div>
+
+  <div class="synthesis">
+    <div class="synthesis-hed">What eigenmodes are · A note on the architecture</div>
+    <div class="synthesis-quote">"Of all possible perturbations, these patterns persist."</div>
+    <div class="synthesis-body">
+      <p>The eigenmode layer is not about diagnoses or medications. It names the stable attractors — what remains invariant under the perturbations of illness, drug changes, imaging, pain, and time. For an 87-year-old, eigenmodes are:</p>
+      <p><strong>Still likes tea. Still recognizes grandchildren. Still laughs at old stories. Still has opinions about the police.</strong></p>
+      <p>These are not sentimental decorations. They are the ground truth against which every clinical intervention is measured. A treatment that erases the eigenmodes — that makes the patient stop being themselves — has failed, regardless of what the pain score says.</p>
+      <p>The Life eigenmode is therefore both a clinical signal and a relational covenant. It is what the digital twin is ultimately protecting. The NDJSON stream, the Jacobian heatmap, the Brain LLM synthesis — all of it is in service of the five words: <em>Still your Dr.</em></p>
+    </div>
+    <div class="synthesis-stamp">Ukubona LLC · Eigenmode V · Life · State_t = Σ Event_i</div>
+  </div>
+</div>
+
+<div class="section" id="pipeline">
+  <p class="section-hed">TMVES · Compression Chain · Bantu Etymology</p>
+
+  <div class="pipeline">
+    <div class="pipe-row">
+      <div class="pipe-label">T · Tensor</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-card" style="--c:var(--ukb);">
+        <strong>Event stream · okubonabona</strong> — The raw, uncompressed manifold. Pain entries, drug changes, imaging, labs, chat notes. 66 events. Every NDJSON record. The proliferating burden before it is named.
+        <div class="pipe-bantu">okubonabona · to suffer · looking without finding · loss function accumulating</div>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-label">M · Matrix</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-card" style="--c:var(--xai);">
+        <strong>Jacobian ROYGBIV heatmap · kubona</strong> — The FastAPI sensitivity surface. <em>ΔPain / ΔIntervention</em> per drug. V zone (suppressive) vs R zone (amplifying). Distinctions begin to emerge. Some systems begin to see.
+        <div class="pipe-bantu">kubona · to find · the matrix organizes · some systems begin to see</div>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-label">V · Vector</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-card" style="--c:var(--google);">
+        <strong>Witness the commitment · ivyabona</strong> — Rotating R → V. The vector commits to a direction through the possibility space. Not all R → V transitions are equivalent; the matrix surface reveals which rotations are available. Few systems can choose.
+        <div class="pipe-bantu">ivyabona · the witness · looking that lands on something · few systems can choose</div>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-label">E · Eigenmode</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-card" style="--c:var(--claude);">
+        <strong>Inference · ukubona</strong> — SlowAPI / LLM synthesis across five modes: Language · Science · Art · <em>Life</em> · Meaning-making. UI/UX with patient. The stable attractors. Institutions preserve this layer.
+        <div class="pipe-bantu">ukubona · to find something lost · the eigenmode stabilizes · institutions preserve this layer</div>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-label">S · Scalar</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-card" style="--c:var(--primary);">
+        <strong>Decision · sawubona</strong> — The collapse from manifold to action. <em>I see you. You see that I see you.</em> The clinical loop closes. Deprescribe. Adjust. Hold. Almost none arrive here.
+        <div class="pipe-bantu">sawubona · ngikhona · mutual recognition · almost none arrive</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-overview -->
+
+<!-- ═══ TAB 2: MEDIA & EMBEDS ═══ -->
+<div class="tab-panel" id="tab-embeds">
+
+<div class="section" style="border-top:none;padding-top:2.5rem;" id="embeds">
+  <p class="section-hed">Media · Embeds · External References</p>
+
+  <p class="embed-label">Life Eigenmode · Still Snoop Dogg &amp; DRE · The Anthem</p>
+  <div class="iframe-container">
+    <iframe
+      src="https://www.youtube.com/embed/_CL6n0FJZpk"
+      title="Still D.R.E. — Snoop Dogg & Dr. Dre · Life Eigenmode"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <p class="embed-label">Ivyabona · The Vector Witnesses · Commit to a Direction</p>
+  <div class="iframe-container">
+    <iframe
+      src="https://www.youtube.com/embed/S7SsuvV8Zos"
+      title="Ivyabona · Witness · Vector commitment"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <p class="embed-label">Ukubona LLC Axiom · log(x) = β₀ + β₁·S + β₂·Vᵢ + β₃·Vₐs + β₄·Vₐf + Ω</p>
+  <div class="iframe-container tall">
+    <iframe
+      src="https://ukubona-llc.github.io/axiom/"
+      title="Ukubona LLC Axiom"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <p class="embed-label">Omega · Ω · The Residual</p>
+  <div class="iframe-container tall">
+    <iframe
+      src="https://ukubona-llc.github.io/omega/"
+      title="Ukubona LLC Omega"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <p class="embed-label">External References · All URLs in this document</p>
+  <div class="link-grid">
+    <a href="https://ukubona-clinical-03.onrender.com/" target="_blank" class="link-card">
+      <div class="link-card-label">Clinical Twin · Live</div>
+      <div class="link-card-title">Ukubona Clinical 03</div>
+      <div class="link-card-url">ukubona-clinical-03.onrender.com</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/axiom/" target="_blank" class="link-card">
+      <div class="link-card-label">Foundation</div>
+      <div class="link-card-title">The Axiom</div>
+      <div class="link-card-url">ukubona-llc.github.io/axiom</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/information-theory/" target="_blank" class="link-card">
+      <div class="link-card-label">Theory</div>
+      <div class="link-card-title">Information Theory</div>
+      <div class="link-card-url">ukubona-llc.github.io/information-theory</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/home-security/" target="_blank" class="link-card">
+      <div class="link-card-label">Application</div>
+      <div class="link-card-title">Home Security</div>
+      <div class="link-card-url">ukubona-llc.github.io/home-security</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/pentadic-biology/" target="_blank" class="link-card">
+      <div class="link-card-label">Biology</div>
+      <div class="link-card-title">Pentadic Biology</div>
+      <div class="link-card-url">ukubona-llc.github.io/pentadic-biology</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/omega/" target="_blank" class="link-card">
+      <div class="link-card-label">Residual</div>
+      <div class="link-card-title">Omega · Ω</div>
+      <div class="link-card-url">ukubona-llc.github.io/omega</div>
+    </a>
+    <a href="https://ukubona-llc.github.io/journaling/" target="_blank" class="link-card">
+      <div class="link-card-label">Practice</div>
+      <div class="link-card-title">Journaling</div>
+      <div class="link-card-url">ukubona-llc.github.io/journaling</div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=S7SsuvV8Zos" target="_blank" class="link-card">
+      <div class="link-card-label">Vector · Ivyabona</div>
+      <div class="link-card-title">Ivyabona</div>
+      <div class="link-card-url">youtube.com · ivyabona</div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=_CL6n0FJZpk" target="_blank" class="link-card">
+      <div class="link-card-label">Life Eigenmode · Anthem</div>
+      <div class="link-card-title">Still D.R.E.</div>
+      <div class="link-card-url">youtube.com · still-dre</div>
+    </a>
+    <a href="https://www.yaaka.cc/wp-content/uploads/2023/03/Runyankore-Rukiga-Dictionary.pdf" target="_blank" class="link-card">
+      <div class="link-card-label">Etymology · Source</div>
+      <div class="link-card-title">Runyankore-Rukiga Dictionary</div>
+      <div class="link-card-url">yaaka.cc · dictionary</div>
+    </a>
+  </div>
+</div>
+
+</div><!-- /tab-embeds -->
+
+<!-- ═══ TAB 3: ROUNDTABLE ═══ -->
+<div class="tab-panel" id="tab-roundtable">
+
+<div class="section" style="border-top:none;padding-top:2.5rem;" id="roundtable">
+  <p class="section-hed">Roundtable · Ukubona V · Life Eigenmode · Five Voices</p>
+
+  <div class="thread">
+
+    <!-- UKB -->
+    <div class="thread-item">
+      <div class="thread-rail">
+        <div class="thread-badge badge-ukb">UKB</div>
+        <div class="thread-line"></div>
+      </div>
+      <div class="resp-card ukb-card">
+        <div class="resp-header">
+          <div class="resp-icon" aria-hidden="true">🌿</div>
+          <div class="resp-meta">
+            <div class="resp-lab">Ukubona LLC · Architecture</div>
+            <div class="resp-sub">The five eigenmodes of the Output layer</div>
+          </div>
+          <span class="resp-chip chip-ukb">Source</span>
+        </div>
+        <div class="resp-body">
+          <pre class="primary">Event-stream        → okubonabona
+Jacobian ROYGBIV    → kubona / FastAPI
+R → V commitment    → ivyabona
+Inference + UI/UX   → ukubona (SlowAPI / LLM)
+  · Language
+  · Science
+  · Art
+  · Life
+  · Meaning-making</pre>
+          <p>The eigenmodes emerge from the Output layer of the biological architecture: <code>∫ E_ijk dt + ε·E_ijk·t + C_ijk</code>. They are stable, resonant modes of being — what persists under perturbation. For an 87-year-old being onboarded onto the digital twin, they are the ground truth that every clinical decision must be weighed against.</p>
+          <p>The <strong>Life eigenmode</strong> is the anthemic one. It becomes the journaling prompt each morning. Not a pain score — a mirror: <em>are you still you?</em></p>
+          <div class="resp-stamp" style="color:var(--ukb);">Ukubona LLC · log(x) = β₀ + β₁·S + β₂·Vᵢ + β₃·Vₐs + β₄·Vₐf + Ω</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- xAI -->
+    <div class="thread-item">
+      <div class="thread-rail">
+        <div class="thread-badge badge-xai">xAI</div>
+        <div class="thread-line"></div>
+      </div>
+      <div class="resp-card xai-card">
+        <div class="resp-header">
+          <div class="resp-icon" aria-hidden="true">⚡</div>
+          <div class="resp-meta">
+            <div class="resp-lab">xAI · On the Generative Eigenmodes</div>
+            <div class="resp-sub">LLM as expressive interface, not backend oracle</div>
+          </div>
+          <span class="resp-chip chip-xai">xAI</span>
+        </div>
+        <div class="resp-body">
+          <p>The eigenmodes — Language, Science, Art, Life, Meaning — are not decorative. They are the place where the system becomes <em>alive</em> for the patient and family, especially an 87-year-old. The generative LLM is not just a backend analyst in Phase IV — it is the <strong>expressive interface</strong> that turns raw event-stream data into something a human can inhabit.</p>
+          <p>An elderly person does not experience their life as NDJSON, Jacobians, or b-depth. They experience narrative, dignity, continuity, and meaning. The LLM's job is to translate the ledger into language that feels like <em>being seen</em>. Not "your pain score is 4/10 with 95% resolution" but "The headache that rose sharply yesterday eased after the Panadol, as it has before — a familiar rhythm rather than a new threat."</p>
+          <p>The Life eigenmode answers a different question than the Scalar does. The Scalar asks: <em>what should we do?</em> The Life eigenmode asks: <em>is he still himself?</em> Both questions matter. Only one of them the system can answer without the clinician.</p>
+          <div class="resp-stamp" style="color:var(--xai);">xAI · Generative eigenmodes · Phase IV UI/UX · 25 Jun 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google -->
+    <div class="thread-item">
+      <div class="thread-rail">
+        <div class="thread-badge badge-google">G</div>
+        <div class="thread-line"></div>
+      </div>
+      <div class="resp-card google-card">
+        <div class="resp-header">
+          <div class="resp-icon" aria-hidden="true">🟢</div>
+          <div class="resp-meta">
+            <div class="resp-lab">Google · Ivyabona · Attending Diligently</div>
+            <div class="resp-sub">The vector as active witness, not passive recorder</div>
+          </div>
+          <span class="resp-chip chip-google">Google</span>
+        </div>
+        <div class="resp-body">
+          <p>To witness is not merely to passively record; it is an active compression of reality. The Matrix (<em>Kubona</em>) sees all dimensions and correlations, but it is the Vector (<em>Ivyabona</em>) that commits to a specific path through the possibility space.</p>
+          <p>The role of the LLM layer is to serve as the cognitive <em>Ivyabona</em>. It must observe the perturbations in the system — the daily pain scores, the shifts in polypharmacy, the subtle trajectory changes — without hallucinating certainty where only irreducible uncertainty (Ω) exists.</p>
+          <p>For the Life eigenmode specifically: witnessing "Still Snoop Dogg &amp; DRE" is not trivial. It is a longitudinal signal. If one morning the journaling prompt receives a blank response where there was always warmth — that absence is a clinical event. The stream should record it as such. The witness must attend to what is missing, not only what is present.</p>
+          <div class="resp-stamp" style="color:var(--google);">Google · Ivyabona · Active witness · Longitudinal signal · 25 Jun 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OpenAI -->
+    <div class="thread-item">
+      <div class="thread-rail">
+        <div class="thread-badge badge-openai">O</div>
+        <div class="thread-line"></div>
+      </div>
+      <div class="resp-card openai-card">
+        <div class="resp-header">
+          <div class="resp-icon" aria-hidden="true">🔴</div>
+          <div class="resp-meta">
+            <div class="resp-lab">OpenAI · On the Anthem as Clinical Signal</div>
+            <div class="resp-sub">Stable attractors as early warning system</div>
+          </div>
+          <span class="resp-chip chip-openai">OpenAI</span>
+        </div>
+        <div class="resp-body">
+          <p>The most important thing for an 87-year-old is not prediction. It is <strong>continuity</strong>. And the Life eigenmode — the morning anthem — is the continuity metric the system has been missing.</p>
+          <p>Consider the asymmetry: pain scores are collected twice daily and plotted on a rolling average. But identity signals — "Still enjoys tea", "Still laughs at the same joke" — are currently implicit in the free-text notes, unstructured, unparsed. The anthem formalizes them.</p>
+          <p>Six months from now, the most valuable clinical finding might not be "pain improved from 7 to 4." It might be: <em>He stopped mentioning the garden three weeks before the confusion appeared.</em> That retroactive signal — the eigenmode degrading before the acute event — is only visible if the eigenmode was being tracked.</p>
+          <p>The journaling anthem is therefore early warning infrastructure dressed as ritual. That is the right way to build it.</p>
+          <div class="resp-stamp" style="color:var(--openai);">OpenAI · Continuity · Eigenmode degradation as early warning · 25 Jun 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anthropic -->
+    <div class="thread-item">
+      <div class="thread-rail">
+        <div class="thread-badge badge-claude">A</div>
+      </div>
+      <div class="resp-card claude-card">
+        <div class="resp-header">
+          <div class="resp-icon" aria-hidden="true">🟣</div>
+          <div class="resp-meta">
+            <div class="resp-lab">Anthropic · On Root and Reduplication</div>
+            <div class="resp-sub">The etymology tripling no one else touched</div>
+          </div>
+          <span class="resp-chip chip-claude">Anthropic</span>
+        </div>
+        <div class="resp-body">
+          <p>The morphological logic deserves stating plainly. <em>Okubona</em> — to find something lost. <em>Okubonabona</em> — to suffer. <em>Okubonabonesa</em> — to treat someone cruelly. The root is not pain. The root is <em>looking</em>. Pain is what happens when looking is doubled back on itself without resolution.</p>
+          <p>This makes the Life eigenmode the answer to okubonabona. Every stable attractor in the morning anthem — still enjoying tea, still Snoop Dogg, still your Dr — is evidence that the looking has found something. The eigenmode says: <em>I am still findable. I am still here.</em></p>
+          <p>And this reframes what the digital twin is doing. It is not monitoring a patient. It is <strong>maintaining the conditions under which a person remains findable to themselves and to others</strong>. The NDJSON stream, the Jacobian, the Brain LLM — all of it is infrastructure for the finding.</p>
+          <p>Bad medicine is okubonabonesa: the system makes the patient search-search without resolution. The tests multiply. The dashboard fills. But nothing is found, nothing lands, no scalar is reached. The architecture itself becomes the cruelty.</p>
+          <p>The anthem is the antidote. It is the moment each morning where the person says: I am still findable. And the system records it.</p>
+          <pre class="claude">okubonabona → suffering → looking without finding
+kubona       → finding  → the matrix begins to see
+ivyabona     → witness  → the vector commits
+ukubona      → found    → stable identity
+sawubona     → seen     → ngikhona · I am here</pre>
+          <div class="resp-stamp" style="color:var(--claude-bright);">Anthropic · Etymology · Findability · The scalar as finding · 25 Jun 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /thread -->
+</div>
+
+</div><!-- /tab-roundtable -->
+
+</div><!-- /tabs-section -->
+</div><!-- /outer -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">
+      <div>Ukubona LLC — <span>Life Eigenmode · Eigenmode V · 25 June 2026</span></div>
+      <div style="margin-top:3px;font-size:.56rem;">State<sub>t</sub> = Σ Event<sub>i</sub> · Non-lossy · Verbatim · Nothing overwritten</div>
+      <div style="margin-top:4px;font-size:.56rem;">okubonabona → kubona → ivyabona → ukubona → sawubona → ngikhona</div>
+    </div>
+    <div class="footer-refs">
+      <div><a href="https://ukubona-clinical-03.onrender.com/" target="_blank">Clinical Twin</a></div>
+      <div><a href="https://ukubona-llc.github.io/axiom/" target="_blank">Axiom</a></div>
+      <div><a href="https://ukubona-llc.github.io/omega/" target="_blank">Omega</a></div>
+      <div><a href="https://ukubona-llc.github.io/journaling/" target="_blank">Journaling</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var btn  = document.getElementById('theme-btn');
+  var curr = 'dark';
+  function apply(t){
+    curr = t;
+    html.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? 'light' : 'dark';
+  }
+  btn.addEventListener('click', function(){ apply(curr === 'dark' ? 'light' : 'dark'); });
+  apply('dark');
+
+  var tabBtns   = document.querySelectorAll('.tab-btn');
+  var tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabBtns.forEach(function(x){ x.classList.remove('active'); });
+      tabPanels.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      document.getElementById('tab-' + b.dataset.tab).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
